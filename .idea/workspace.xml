@@ -1,0 +1,168 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="AutoImportSettings">
+    <option name="autoReloadType" value="SELECTIVE" />
+  </component>
+  <component name="ChangeListManager">
+    <list default="true" id="d9429c27-7993-458e-aaba-28b9d8717ce7" name="변경" comment="final" />
+    <option name="SHOW_DIALOG" value="false" />
+    <option name="HIGHLIGHT_CONFLICTS" value="true" />
+    <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
+    <option name="LAST_RESOLUTION" value="IGNORE" />
+  </component>
+  <component name="FileTemplateManagerImpl">
+    <option name="RECENT_TEMPLATES">
+      <list>
+        <option value="Class" />
+      </list>
+    </option>
+  </component>
+  <component name="Git.Settings">
+    <option name="RECENT_BRANCH_BY_REPOSITORY">
+      <map>
+        <entry key="$PROJECT_DIR$" value="master" />
+      </map>
+    </option>
+    <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
+  </component>
+  <component name="GitHubPullRequestSearchHistory">{
+  &quot;lastFilter&quot;: {
+    &quot;state&quot;: &quot;OPEN&quot;,
+    &quot;assignee&quot;: &quot;leedohjun&quot;
+  }
+}</component>
+  <component name="GithubPullRequestsUISettings">{
+  &quot;selectedUrlAndAccountId&quot;: {
+    &quot;url&quot;: &quot;https://github.com/kimeuro/Software-System-Design-Team7&quot;,
+    &quot;accountId&quot;: &quot;794f6689-a4e6-4306-9c44-35e20f437074&quot;
+  }
+}</component>
+  <component name="McpProjectServerCommands">
+    <commands />
+    <urls />
+  </component>
+  <component name="NextEditCompletionFeaturesState">
+    <decayedCancelled>
+      <entry key="MS100" value="1.0175800723287793" />
+      <entry key="MS500" value="1.658196060888766" />
+      <entry key="S2" value="4.788148992469443" />
+      <entry key="S5" value="7.260034623646048" />
+      <entry key="S10" value="8.485558662999853" />
+      <entry key="S30" value="9.458833322341203" />
+      <entry key="S60" value="9.72459171264782" />
+      <entry key="M2" value="9.885905611946114" />
+      <entry key="M5" value="12.915663271978614" />
+      <entry key="M10" value="27.556961538554038" />
+      <entry key="M15" value="43.3394920412121" />
+      <entry key="M30" value="76.09904158003907" />
+      <entry key="H1" value="105.2410753040187" />
+      <entry key="H2" value="125.15696965784723" />
+      <entry key="H4" value="136.881924459775" />
+      <entry key="D1" value="147.70908562131567" />
+      <entry key="W1" value="149.67005623068545" />
+    </decayedCancelled>
+    <decayedSelected>
+      <entry key="MS100" value="0.0" />
+      <entry key="MS500" value="0.0" />
+      <entry key="S2" value="8.195942902181554E-189" />
+      <entry key="S5" value="5.826926898173103E-76" />
+      <entry key="S10" value="2.413902835280059E-38" />
+      <entry key="S30" value="2.8900740536200593E-13" />
+      <entry key="S60" value="5.388500707504024E-7" />
+      <entry key="M2" value="7.686694189629591E-4" />
+      <entry key="M5" value="0.07263834033942923" />
+      <entry key="M10" value="0.3826629753187796" />
+      <entry key="M15" value="0.7051489325534706" />
+      <entry key="M30" value="1.3840721888809187" />
+      <entry key="H1" value="2.0076945371297015" />
+      <entry key="H2" value="2.4444195181330146" />
+      <entry key="H4" value="2.705211355417287" />
+      <entry key="D1" value="2.9482979700989853" />
+      <entry key="W1" value="2.992548095340023" />
+    </decayedSelected>
+    <decayedShown>
+      <entry key="MS100" value="0.91823156823145" />
+      <entry key="MS500" value="1.6281863834657766" />
+      <entry key="S2" value="4.759913617503048" />
+      <entry key="S5" value="7.242075648217801" />
+      <entry key="S10" value="8.47494552414929" />
+      <entry key="S30" value="9.454866030595802" />
+      <entry key="S60" value="9.722550135221383" />
+      <entry key="M2" value="9.885611190825015" />
+      <entry key="M5" value="12.98676886962568" />
+      <entry key="M10" value="27.936147943137936" />
+      <entry key="M15" value="44.040222208671665" />
+      <entry key="M30" value="77.47848672705851" />
+      <entry key="H1" value="107.24527630073963" />
+      <entry key="H2" value="127.5992173203526" />
+      <entry key="H4" value="139.5859212709901" />
+      <entry key="D1" value="150.65716103046876" />
+      <entry key="W1" value="152.66257200586537" />
+    </decayedShown>
+  </component>
+  <component name="ProblemsViewState">
+    <option name="selectedTabId" value="CurrentFile" />
+  </component>
+  <component name="ProjectColorInfo">{
+  &quot;associatedIndex&quot;: 4
+}</component>
+  <component name="ProjectId" id="3Mp4t1xn4yXK79XzRBTdP5UUXoP" />
+  <component name="ProjectViewState">
+    <option name="hideEmptyMiddlePackages" value="true" />
+    <option name="showLibraryContents" value="true" />
+  </component>
+  <component name="PropertiesComponent"><![CDATA[{
+  "keyToString": {
+    "ModuleVcsDetector.initialDetectionPerformed": "true",
+    "RunOnceActivity.MCP Project settings loaded": "true",
+    "RunOnceActivity.ShowReadmeOnStart": "true",
+    "RunOnceActivity.git.unshallow": "true",
+    "RunOnceActivity.typescript.service.memoryLimit.init": "true",
+    "codeWithMe.voiceChat.enabledByDefault": "false",
+    "com.intellij.ml.llm.matterhorn.ej.ui.settings.DefaultModelSelectionForGA.v1": "true",
+    "git.auto.fetch.suggestion.counter": "2",
+    "junie.onboarding.icon.badge.shown": "true",
+    "kotlin-language-version-configured": "true",
+    "node.js.detected.package.eslint": "true",
+    "node.js.detected.package.jshint": "true",
+    "node.js.detected.package.tslint": "true",
+    "node.js.selected.package.eslint": "(autodetect)",
+    "node.js.selected.package.jshint": "",
+    "node.js.selected.package.tslint": "(autodetect)",
+    "nodejs_package_manager_path": "npm",
+    "project.structure.last.edited": "프로젝트",
+    "project.structure.proportion": "0.0",
+    "project.structure.side.proportion": "0.0",
+    "settings.editor.selected.configurable": "preferences.pluginManager",
+    "to.speed.mode.migration.done": "true",
+    "애플리케이션.GameController.executor": "Run",
+    "애플리케이션.UiPreview.executor": "Run"
+  }
+}]]></component>
+  <component name="SharedIndexes">
+    <attachedChunks>
+      <set>
+        <option value="bundled-jdk-30f59d01ecdd-a203e0a19954-intellij.indexing.shared.core-IU-262.10315.125" />
+        <option value="bundled-js-predefined-d6986cc7102b-4abd2a77f808-JavaScript-IU-262.10315.125" />
+      </set>
+    </attachedChunks>
+  </component>
+  <component name="TaskManager">
+    <task active="true" id="Default" summary="디폴트 작업">
+      <changelist id="d9429c27-7993-458e-aaba-28b9d8717ce7" name="변경" comment="" />
+      <created>1796034385873</created>
+      <option name="number" value="Default" />
+      <option name="presentableId" value="Default" />
+      <updated>1796034385873</updated>
+    </task>
+    <servers />
+  </component>
+  <component name="TypeScriptGeneratedFilesManager">
+    <option name="version" value="3" />
+  </component>
+  <component name="VcsManagerConfiguration">
+    <MESSAGE value="이더준" />
+    <MESSAGE value="final" />
+    <option name="LAST_COMMIT_MESSAGE" value="final" />
+  </component>
+</project>
