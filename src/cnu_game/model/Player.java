@@ -53,7 +53,7 @@ public class Player {
     // ----- 변경 (delta는 +/- 모두 가능) -----
 
     /**
-     * 체력을 변경한다. 0~최대 체력 범위로 보정하며, 0이 되면 병원 페널티까지 적용한다.
+     * 체력을 변경한다. 0~최대 체력 범위로 보정한다. 0이 되면 병원 엔딩 사건이 발생한다.
      *
      * @param delta 체력 변화량(+/-)
      * @return 발생한 사건 집합. 체력이 0이 되면 {@link StatEvent#HOSPITAL} 포함, 없으면 빈 Set
@@ -62,12 +62,12 @@ public class Player {
         Set<StatEvent> events = EnumSet.noneOf(StatEvent.class);
         health = clamp(health + delta, 0, GameConfig.MAX_HEALTH);
         if (health == 0) {
-            applyHospitalPenalty();
             events.add(StatEvent.HOSPITAL);
         }
         notifyChanged();
         return events;
     }
+
 
     /**
      * 스트레스를 변경한다. 0~최대 스트레스 범위로 보정한다.
@@ -175,18 +175,6 @@ public class Player {
     }
 
     // ----- 내부 -----
-
-    /**
-     * 병원행 페널티를 적용한다. (UC2 5.2.1)
-     * <p>지능 레벨은 절반으로 줄되 현재 학년의 시작 레벨 아래로는 내려가지 않는다.
-     * 스트레스는 100, 용돈은 차감, 체력은 회복 체력으로 설정한다.</p>
-     */
-    private void applyHospitalPenalty() {
-        intelLevel = GameConfig.getLevelAfterHospital(gradeSupplier.getAsInt(), intelLevel);
-        stress = GameConfig.MAX_STRESS;
-        money = Math.max(0, money - GameConfig.HOSPITAL_MONEY_PENALTY);
-        health = GameConfig.HOSPITAL_RECOVER_HEALTH;  // TODO: 병원 후 체력, 팀 합의
-    }
 
     /**
      * 스탯 변경 시 호출할 동작을 등록한다. GameState가 화면 알림용으로 연결한다.

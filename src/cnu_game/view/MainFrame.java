@@ -33,6 +33,16 @@ public class MainFrame extends JFrame {
     private final Map<Screen, JPanel> screens = new EnumMap<>(Screen.class);
     /** 위(상태바), 가운데(화면), 아래(메뉴)가 붙는 기준 크기 패널 */
     private final JPanel body = new JPanel(new BorderLayout());
+    /** 상단 바 (클리커 화면에서만 보인다) */
+    private JPanel topPanel;
+    /** 하단 바 (클리커 화면에서만 보인다) */
+    private JPanel bottomPanel;
+    /** 지금 보이는 화면이 클리커인지 */
+    private boolean onClicker = true;
+    /** 클리커를 떠나기 전 상단 바 표시 여부 */
+    private boolean topWasVisible;
+    /** 클리커를 떠나기 전 하단 바 표시 여부 */
+    private boolean bottomWasVisible;
 
     /** 게임 창을 만든다. 종료는 저장 확인(Use Case 8)에서 처리하므로 닫기 버튼은 아무 동작도 하지 않는다. */
     public MainFrame() {
@@ -69,8 +79,24 @@ public class MainFrame extends JFrame {
      * @param screen 보여 줄 화면 (미리 register 되어 있어야 한다)
      */
     public void show(Screen screen) {
+        boolean toClicker = (screen == Screen.CLICKER);
+        if (onClicker && !toClicker) {
+            // 클리커를 떠날 때: 지금 상태를 기억하고 바를 숨긴다
+            topWasVisible = topPanel != null && topPanel.isVisible();
+            bottomWasVisible = bottomPanel != null && bottomPanel.isVisible();
+            if (topPanel != null) topPanel.setVisible(false);
+            if (bottomPanel != null) bottomPanel.setVisible(false);
+        } else if (!onClicker && toClicker) {
+            // 클리커로 돌아올 때: 기억해 둔 상태로 되돌린다
+            if (topPanel != null) topPanel.setVisible(topWasVisible);
+            if (bottomPanel != null) bottomPanel.setVisible(bottomWasVisible);
+        }
+        onClicker = toClicker;
         cardLayout.show(cardPanel, screen.name());
+        revalidate();
+        repaint();
     }
+
 
     /**
      * 상단 스탯 표시창을 설정한다. (UC1 담당 A)
@@ -78,6 +104,7 @@ public class MainFrame extends JFrame {
      * @param panel 상단 패널
      */
     public void setTopPanel(JPanel panel) {
+        this.topPanel = panel;
         body.add(panel, BorderLayout.NORTH);
     }
 
@@ -87,6 +114,7 @@ public class MainFrame extends JFrame {
      * @param panel 하단 패널
      */
     public void setBottomPanel(JPanel panel) {
+        this.bottomPanel = panel;
         body.add(panel, BorderLayout.SOUTH);
     }
 }

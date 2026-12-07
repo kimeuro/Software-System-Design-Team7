@@ -135,7 +135,7 @@ public abstract class AbstractMinigamePanel extends JPanel {
     }
 
     /**
-     * 규칙 안내 카드를 만든다. 크림색 둥근 카드에 제목·규칙·버튼을 담는다.
+     * 규칙 안내 카드를 만든다. 크림색 둥근 카드에 제목·규칙·성공 보상·버튼을 담는다.
      *
      * @return 규칙 안내 화면 패널
      */
@@ -143,14 +143,14 @@ public abstract class AbstractMinigamePanel extends JPanel {
         JPanel card = new RoundedPanel(PANEL_COLOR, PANEL_BORDER);
         card.setLayout(new BorderLayout(0, 14));
         card.setBorder(BorderFactory.createEmptyBorder(22, 26, 22, 26));
-        card.setPreferredSize(new Dimension(520, 360));
+        card.setPreferredSize(new Dimension(520, 440));
 
         JLabel title = new JLabel(getGameTitle(), SwingConstants.CENTER);
         title.setForeground(DARK_TEXT);
         title.setFont(baseFont(Font.BOLD, 22));
         card.add(title, BorderLayout.NORTH);
 
-        JTextArea ruleArea = new JTextArea(getRuleText());
+        JTextArea ruleArea = new JTextArea(getRuleText() + "\n\n" + getBenefitText());
         ruleArea.setEditable(false);
         ruleArea.setLineWrap(true);
         ruleArea.setWrapStyleWord(true);
@@ -171,6 +171,7 @@ public abstract class AbstractMinigamePanel extends JPanel {
 
         return wrapCenter(card);
     }
+
 
     /**
      * 플레이 카드를 만든다. 상단에 남은 시간·점수, 중앙에 크림색 플레이 영역을 둔다.
@@ -448,4 +449,36 @@ public abstract class AbstractMinigamePanel extends JPanel {
             super.paintComponent(g);
         }
     }
+    /**
+     * 규칙 안내 화면에 보여 줄 성공 조건과 성공 보상 문구를 만든다.
+     * 수치는 GameConfig에서 읽어 오므로 값을 바꾸면 자동으로 반영된다.
+     *
+     * @return 성공 조건과 보상 안내 문구
+     */
+    private String getBenefitText() {
+        StringBuilder sb = new StringBuilder();
+        sb.append("[성공 조건] ").append(GameConfig.getMinigameSuccessScore(type)).append("점 이상\n");
+        sb.append("[성공 보상]\n");
+        sb.append("  지능 포인트 ").append(signed(GameConfig.getMinigameIntelReward(type))).append('\n');
+        int health = GameConfig.getMinigameSuccessHealthDelta(type);
+        if (health != 0) {
+            sb.append("  체력 ").append(signed(health)).append('\n');
+        }
+        int stress = GameConfig.getMinigameSuccessStressDelta(type);
+        if (stress != 0) {
+            sb.append("  스트레스 ").append(signed(stress)).append('\n');
+        }
+        return sb.toString().trim();
+    }
+
+    /**
+     * 양수에는 + 부호를 붙여 문자열로 만든다. 음수는 - 부호가 그대로 붙는다.
+     *
+     * @param value 변환할 값
+     * @return 부호가 붙은 문자열
+     */
+    private static String signed(int value) {
+        return value > 0 ? "+" + value : String.valueOf(value);
+    }
+ 
 }

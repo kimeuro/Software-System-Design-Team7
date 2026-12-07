@@ -15,6 +15,7 @@ public class GameController {
      * @param args 사용하지 않음
      */
     public static void main(String[] args) {
+
         SwingUtilities.invokeLater(() -> {
             GameContext ctx = new GameContext();
 
@@ -33,6 +34,11 @@ public class GameController {
             BossBattleController boss = new BossBattleController(ctx);
             ctx.getFrame().register(Screen.BOSS_ATTACK, boss.getAttackPanel());
             ctx.getFrame().register(Screen.BOSS_DODGE, boss.getDodgePanel());
+
+            // C: 미니게임 (선택은 A의 팝업, 플레이만 전체 화면)
+            MinigameController minigame = new MinigameController(ctx);
+            ctx.getFrame().register(Screen.MINIGAME_PLAY, minigame.getPlayPanel());
+            clicker.setMinigameController(minigame);
 
             // TODO: 각자 화면 등록
             //   ctx.getFrame().register(Screen.ENDING, ...);
@@ -57,4 +63,5 @@ public class GameController {
             ctx.getFrame().setVisible(true);
         });
     }
+
 }

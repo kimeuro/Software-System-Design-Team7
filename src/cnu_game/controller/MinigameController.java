@@ -47,6 +47,9 @@ public class MinigameController {
     /** 미니게임 종류별 게임 패널. */
     private final Map<MinigameType, AbstractMinigamePanel> gamePanels;
 
+    /** 선택 화면으로 돌아갈 때 실행할 동작 (클리커의 미니게임 팝업 열기) */
+    private Runnable onBackToSelect;
+
     /**
      * 미니게임 컨트롤러를 생성한다.
      *
@@ -106,9 +109,19 @@ public class MinigameController {
      * 미니게임 선택 화면으로 돌아간다.
      */
     public void backToSelect() {
-        ctx.showScreen(Screen.MINIGAME_SELECT);
+        ctx.showScreen(Screen.CLICKER);
+        if (onBackToSelect != null) {
+            onBackToSelect.run();
+        }
     }
-
+    /**
+     * 선택 화면 복귀 시 실행할 동작을 지정한다.
+     *
+     * @param action 클리커 화면의 미니게임 팝업을 여는 동작
+     */
+    public void setOnBackToSelect(Runnable action) {
+        this.onBackToSelect = action;
+    }
     /**
      * 미니게임을 끝내고 클리커 화면으로 돌아간다.
      */

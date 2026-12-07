@@ -47,8 +47,8 @@ public final class GameConfig {
     public static final int AI_GLASSES_ATTACK_MULT = 100;
 
     // ----- 엔딩 (확정) -----
-    /** 창업 엔딩 조건 용돈 (100만 원) */
-    public static final int STARTUP_MONEY = 1_000_000;
+    /** 창업 엔딩 조건 용돈 (10만 원) */
+    public static final int STARTUP_MONEY = 100000;
 
     // ----- 지능 레벨 / 학년 (확정: 학년별 최대 레벨 제한) -----
     /** 학년별 최대 지능 레벨. 인덱스 0 = 1학년. 레벨업은 현재 학년의 최대 레벨까지만 가능하다. */
@@ -85,13 +85,12 @@ public final class GameConfig {
      * 남은 체력이 이 값 이하이면 해당 등급이고, 모두 초과하면 F(진급 불가)다.
      * 예) {0, 10, 20, ...}: 남은 체력 0%(격파)=A+, 10% 이하=A, 20% 이하=B+ ...
      */
-    public static final double[] BOSS_REMAIN_LIMIT_PERCENT = {0, 10, 20, 30, 40, 55, 70, 85};
+    public static final double[] BOSS_REMAIN_LIMIT_PERCENT = {0, 10, 20, 30, 35, 40, 45, 50};
     /** 해당 학년 시작 레벨보다 지능 레벨이 1 높을 때마다 남은 체력 상한에 더해 주는 완화 수치(%p) */
     public static final double RELAX_PERCENT_PER_LEVEL = 1.5;
     /** 완화 수치의 최대치(%p). 학년 최대 레벨에서 보스에 도전하면 이 값에 가깝게 완화된다 */
     public static final double MAX_RELAX_PERCENT = 15.0;
 
-    // ----- TODO: 팀 합의 후 수정 -----
     /** 병원행 시 차감되는 용돈 (임시값) */
     public static final int HOSPITAL_MONEY_PENALTY = 1000;
     /** 병원행 후 회복되는 체력 (임시값, 명세에 없어 가정) */
@@ -110,7 +109,7 @@ public final class GameConfig {
     public static int getPrice(ItemType item) {
         switch (item) {
             case COFFEE:           return 100;
-            case ALBAP:            return 150;
+            case ALBAP:            return 200;
             case MAJOR_BOOK:       return 1000;
             case SCHOLARSHIP_FORM: return 1500;
             case ENERGY_DRINK:     return 500;
@@ -140,16 +139,6 @@ public final class GameConfig {
         return grade <= 1 ? INIT_INTEL_LEVEL : MAX_INTEL_LEVEL_BY_GRADE[grade - 2];
     }
 
-    /**
-     * 병원행 시 감소된 지능 레벨을 계산한다. 레벨을 절반으로 줄이되 해당 학년 시작 레벨 아래로는 내려가지 않는다.
-     *
-     * @param grade      현재 학년(1~4)
-     * @param intelLevel 병원행 직전 지능 레벨(1 이상)
-     * @return 병원행 후 지능 레벨 (학년 시작 레벨 이상)
-     */
-    public static int getLevelAfterHospital(int grade, int intelLevel) {
-        return Math.max(getMinIntelLevel(grade), intelLevel / 2);
-    }
 
     /**
      * 해당 학년 보스의 레벨을 반환한다. (고정)
@@ -252,5 +241,138 @@ public final class GameConfig {
      */
     public static double getGpaByBossRemain(double remainPercent, int grade, int intelLevel) {
         return GRADE_POINT[getGradeByBossRemain(remainPercent, grade, intelLevel).ordinal()];
+    }
+    
+    /** 미니게임 공통 플레이 제한 시간(ms) (임시값) */
+    public static final int MINIGAME_PLAY_MILLIS = 15_000;
+    /** 셔틀버스: 정류장 구간으로 인정하는 범위 (임시값) */
+    public static final int SHUTTLE_SUCCESS_RANGE = 10;
+    /** 출석: 성공으로 인정하는 반응 시간(ms) (임시값) */
+    public static final int ATTENDANCE_REACTION_MILLIS = 800;
+    /** 벼락치기: 문제당 답 선택 제한 시간(ms) (임시값) */
+    public static final int CRAMMING_ANSWER_MILLIS = 3_000;
+    /** 수강신청: 오픈 순간 클릭 허용 오차(ms) (임시값) */
+    public static final int COURSE_CLICK_TOLERANCE_MILLIS = 200;
+
+    /**
+     * 미니게임 플레이 제한 시간을 반환한다.
+     *
+     * @param type 미니게임 종류
+     * @return 제한 시간(ms)
+     */
+    public static int getMinigamePlayMillis(MinigameType type) {
+        return MINIGAME_PLAY_MILLIS;
+    }
+
+    /**
+     * 미니게임 성공 기준 점수를 반환한다. (임시값)
+     *
+     * @param type 미니게임 종류
+     * @return 이 점수 이상이면 성공
+     */
+    public static int getMinigameSuccessScore(MinigameType type) {
+        switch (type) {
+            case SHUTTLE_BUS:         return 3;
+            case ATTENDANCE:          return 3;
+            case SEAT_GRAB:           return 20;
+            case CRAMMING:            return 3;
+            case COURSE_REGISTRATION: return 2;
+            default:                  return 1;
+        }
+    }
+
+    /**
+     * 성공 보상 지능 포인트를 반환한다. (임시값)
+     *
+     * @param type 미니게임 종류
+     * @return 지급할 지능 포인트
+     */
+    public static int getMinigameIntelReward(MinigameType type) {
+        return 60;
+    }
+
+    /**
+     * 성공 보상 체력 변화량을 반환한다. (임시값, UC5 6 "체력 증가")
+     *
+     * @param type 미니게임 종류
+     * @return 체력 변화량(0 또는 양수)
+     */
+    public static int getMinigameSuccessHealthDelta(MinigameType type) {
+       return 40;
+    }
+
+    /**
+     * 성공 시 스트레스 변화량을 반환한다. (임시값, 음수 = 해소)
+     *
+     * @param type 미니게임 종류
+     * @return 스트레스 변화량
+     */
+    public static int getMinigameSuccessStressDelta(MinigameType type) {
+        return -10;
+    }
+
+    /**
+     * 실패 패널티 체력 변화량을 반환한다. (임시값, UC5 5.1)
+     *
+     * @param type 미니게임 종류
+     * @return 체력 변화량(0 또는 음수)
+     */
+    public static int getMinigameFailHealthDelta(MinigameType type) {
+        switch (type) {
+            case CRAMMING:    return -10;
+            case ATTENDANCE:  return -5;
+            case SHUTTLE_BUS: return -10;
+            default:          return 0;
+        }
+    }
+
+    /**
+     * 실패 패널티 스트레스 변화량을 반환한다. (임시값, UC5 5.1)
+     *
+     * @param type 미니게임 종류
+     * @return 스트레스 변화량(양수)
+     */
+    public static int getMinigameFailStressDelta(MinigameType type) {
+        switch (type) {
+            case SEAT_GRAB:           return 15;
+            case COURSE_REGISTRATION: return 15;
+            default:                  return 5;
+        }
+    }
+
+    /**
+     * 셔틀버스 정류장 구간 범위를 반환한다.
+     *
+     * @return 구간 범위
+     */
+    public static int getShuttleSuccessRange() {
+        return SHUTTLE_SUCCESS_RANGE;
+    }
+
+    /**
+     * 출석 성공 판정 반응 시간을 반환한다.
+     *
+     * @return 허용 반응 시간(ms)
+     */
+    public static int getAttendanceReactionMillis() {
+        return ATTENDANCE_REACTION_MILLIS;
+    }
+
+    /**
+     * 벼락치기 문제당 답 선택 제한 시간을 반환한다.
+     *
+     * @return 제한 시간(ms)
+     */
+    public static int getCrammingAnswerMillis() {
+        return CRAMMING_ANSWER_MILLIS;
+    }
+
+    /**
+     * 수강신청 오픈 순간 클릭 허용 오차를 반환한다.
+     *
+     * @return 허용 오차(ms)
+     */
+    public static int getCourseClickToleranceMillis() {
+        return COURSE_CLICK_TOLERANCE_MILLIS;
     }
 }

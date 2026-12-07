@@ -116,15 +116,17 @@ public class ItemPurchaseService {
     }
 
     /**
-     * 한 번 사면 끝인 아이템인지 확인한다. 영구 아이템과 AI 안경이 해당한다.
-     * AI 안경은 공유 모델에서 BOSS_BUFF지만 팀 합의로 1회 구매로 취급한다.
+     * 한 번 사면 끝인 아이템인지 확인한다. 영구 아이템과 보스 버프(에너지드링크, 선배의 조언, AI 안경)가 해당한다.
+     * 보스 버프는 보스전 입장 때 자동으로 소모되고, 그 뒤에는 다시 살 수 있다.
      *
      * @param item 아이템
      * @return 1회 구매 아이템이면 true
      */
     public static boolean isSinglePurchase(ItemType item) {
-        return item.getCategory() == ItemCategory.PERMANENT || item == ItemType.AI_GLASSES;
+        return item.getCategory() == ItemCategory.PERMANENT
+                || item.getCategory() == ItemCategory.BOSS_BUFF;
     }
+
 
     /**
      * 시간제 아이템을 살 수 있는 장소.

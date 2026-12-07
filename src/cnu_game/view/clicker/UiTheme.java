@@ -102,14 +102,17 @@ public final class UiTheme {
                 .getScaledInstance(size, size, Image.SCALE_SMOOTH);
         return new ImageIcon(scaled);
     }
+    /** 이미지 폴더 (클래스패스 기준) */
+    private static final String IMAGE_DIR = "/cnu_game/resources/";
+
     /**
-     * 클래스패스의 /images/ 폴더에서 이미지를 읽는다. 파일이 없으면 null.
+     * 클래스패스에서 이미지를 읽는다. 없으면 null.
      *
-     * @param fileName 파일 이름 (예: "character.png")
-     * @return 이미지 또는 null
+     * @param name 파일 이름 (예: "library_bg.png")
+     * @return 이미지, 없으면 null
      */
-    public static Image loadImage(String fileName) {
-        URL url = UiTheme.class.getResource("/images/" + fileName);
-        return (url == null) ? null : new ImageIcon(url).getImage();
+    public static Image loadImage(String name) {
+        java.net.URL url = UiTheme.class.getResource(IMAGE_DIR + name);
+        return url == null ? null : new javax.swing.ImageIcon(url).getImage();
     }
 }

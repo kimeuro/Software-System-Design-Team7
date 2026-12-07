@@ -1,10 +1,14 @@
 package cnu_game.controller;
 
+import cnu_game.common.EndingType;
 import cnu_game.common.Screen;
 import cnu_game.common.StatEvent;
 import cnu_game.model.GameState;
 import cnu_game.model.ItemEffectManager;
 import cnu_game.view.MainFrame;
+import cnu_game.common.GameConfig;
+import cnu_game.model.Player;
+import cnu_game.model.GameStateListener;
 
 import java.util.Set;
 
@@ -25,12 +29,47 @@ public class GameContext {
     private final MainFrame frame = new MainFrame();
     /** 엔딩 진입점 */
     private final EndingController endingController;
+    /** 창업 엔딩을 이미 띄웠는지. 용돈이 기준 아래로 내려가면(재시작) 다시 false가 된다. */
+    private boolean startupShown = false;
 
+    
+    
     /** 공유 객체를 만들고, 아이템 효과가 바뀌면 화면에 알리도록 연결한다. */
     public GameContext() {
         effects.setChangeListener(() -> state.fireEffectsChanged(effects));
         endingController = new EndingController(this);
+        state.addListener(new GameStateListener() {
+            @Override
+            public void onStatsChanged(Player player) {
+                checkStartup(player.getMoney());
+            }
+
+            @Override
+            public void onGradeChanged(int grade) {
+            }
+
+            @Override
+            public void onEffectsChanged(ItemEffectManager e) {
+            }
+        });
     }
+
+    /**
+     * 용돈이 창업 기준에 도달하면 창업 엔딩을 한 번만 띄운다.
+     *
+     * @param money 현재 용돈
+     */
+    private void checkStartup(int money) {
+        if (money < GameConfig.STARTUP_MONEY) {
+            startupShown = false;
+            return;
+        }
+        if (!startupShown) {
+            startupShown = true;
+            endingController.start(EndingType.STARTUP);
+        }
+    }
+
 
     /** @return 게임 진행 상태 */
     public GameState getState()                   { return state; }
@@ -64,12 +103,12 @@ public class GameContext {
     public void handleEvents(Set<StatEvent> events) {
         if (events.contains(StatEvent.HOSPITAL)) {
             state.increaseHospitalCount();
-            // TODO(팀 합의): 유급/병원 엔딩 조건 충족 시
-            //   endingController.start(EndingType.HOSPITAL_OVERWORK);
+            endingController.start(EndingType.HOSPITAL_OVERWORK);
+            return;
         }
         if (events.contains(StatEvent.OVERLOAD_STARTED)) {
-            // TODO(팀 합의): 탈모 엔딩 조건 충족 시
-            //   endingController.start(EndingType.HAIR_LOSS);
+            endingController.start(EndingType.HAIR_LOSS);
         }
     }
+
 }

@@ -1,10 +1,7 @@
 // ===== cnu_game/controller/ClickerController.java =====
 package cnu_game.controller;
 
-import cnu_game.common.GameConfig;
-import cnu_game.common.ItemCategory;
-import cnu_game.common.ItemType;
-import cnu_game.common.Location;
+import cnu_game.common.*;
 import cnu_game.model.GameStateListener;
 import cnu_game.model.ItemEffectManager;
 import cnu_game.model.Player;
@@ -63,7 +60,8 @@ public class ClickerController {
     private long lastTick;
     /** 게임이 시작됐는지 (시작 화면에서는 터치를 막는다) */
     private boolean started = false;
-
+    /** 미니게임 컨트롤러 (GameController가 연결) */
+    private MinigameController minigame;
     /**
      * 컨트롤러를 만든다.
      *
@@ -97,13 +95,19 @@ public class ClickerController {
         clickerPanel.setOnSpace(() -> handleClick(null));
 
         // 하단 버튼
+        bottomMenu.setOnMinigame(this::openMinigamePopup);
         bottomMenu.setOnLocation(this::toggleLocation);
         bottomMenu.setOnShop(() -> clickerPanel.openPopup(shopPopup));
         bottomMenu.setOnMinigame(() -> clickerPanel.openPopup(minigamePopup));
         shopPopup.setOnClose(clickerPanel::closePopup);
         minigamePopup.setOnClose(clickerPanel::closePopup);
-        // TODO(C 연결): minigamePopup.setOnPlay(...)
-        // TODO(B 연결): bottomMenu.setOnPromote(() -> ctx.showScreen(Screen.BOSS_ATTACK))
+        minigamePopup.setOnPlay(type -> {
+            clickerPanel.closePopup();
+            if (minigame != null) {
+                minigame.startGame(type);
+            }
+        });
+        bottomMenu.setOnPromote(() -> ctx.showScreen(Screen.BOSS_ATTACK));
 
         // 상점 구매 (C의 ShopController가 오면 handleBuy 내부만 교체)
         shopPopup.setMaxBossBuffCount(ItemPurchaseService.MAX_BOSS_BUFF_COUNT);
@@ -153,7 +157,10 @@ public class ClickerController {
         this.levelUp = levelUp;
         refreshLevelBox();
     }
-
+    public void setMinigameController(MinigameController m) {
+        this.minigame = m;
+        m.setOnBackToSelect(this::openMinigamePopup);
+    }
     /**
      * 시작 화면을 띄운다.
      *
@@ -167,7 +174,10 @@ public class ClickerController {
         title.setLoadEnabled(canLoad);
         clickerPanel.openPopup(title, false);
     }
-
+    /** 미니게임 선택 팝업을 연다. (미니게임에서 돌아올 때도 사용) */
+    private void openMinigamePopup() {
+        clickerPanel.openPopup(minigamePopup);
+    }
     /** 시작 화면을 닫고 바를 보여 주며, 화면을 현재 상태로 채우고 효과 타이머를 켠다. */
     public void startGame() {
         started = true;
